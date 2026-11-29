@@ -19,6 +19,7 @@ public static class TweetPaging
         IQueryable<Tweet> query, AppDbContext db, Guid? viewerId, CancellationToken cancellationToken)
     {
         var items = await query
+            .Where(tweet => tweet.DeletedAt == null)
             .OrderByDescending(tweet => tweet.CreatedAt)
             .ThenByDescending(tweet => tweet.Id)
             .ProjectTweets(db, viewerId)

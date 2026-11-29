@@ -41,17 +41,17 @@ public static class UserEndpoints
     {
         var errors = new Dictionary<string, string[]>();
         var displayName = request.DisplayName?.Trim();
-        if (string.IsNullOrWhiteSpace(displayName) || displayName.Length > 50)
+        if (string.IsNullOrWhiteSpace(displayName) || displayName.EnumerateRunes().Count() > 50)
         {
             errors["displayName"] = ["Görünen ad 1-50 karakter olmalıdır."];
         }
         ValidateOptionalUrl(request.Website, "website", 100, errors);
         ValidateOptionalUrl(request.AvatarUrl, "avatarUrl", 500, errors);
-        if (NormalizeOptional(request.Bio)?.Length > 160)
+        if (NormalizeOptional(request.Bio)?.EnumerateRunes().Count() > 160)
         {
             errors["bio"] = ["Biyografi en fazla 160 karakter olabilir."];
         }
-        if (NormalizeOptional(request.Location)?.Length > 30)
+        if (NormalizeOptional(request.Location)?.EnumerateRunes().Count() > 30)
         {
             errors["location"] = ["Konum en fazla 30 karakter olabilir."];
         }
