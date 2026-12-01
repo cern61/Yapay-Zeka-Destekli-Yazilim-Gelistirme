@@ -39,6 +39,8 @@ Ayarlar `UseSetting` ile verilir; `Program.cs` `Jwt:Secret` değerini uygulama k
 | `Endpoints/AuthFlowTests.cs` | Kayıt → token → korumalı uç nokta; giriş (kullanıcı adı/e-posta); tekrarlanan kullanıcı adı/e-posta (büyük/küçük harf duyarsız); şifrenin BCrypt ile saklanması ve yanıtta dönmemesi; yanlış şifre ve olmayan kullanıcı için `401` |
 | `Endpoints/UserEndpointsTests.cs` | Olmayan profil `404`, tokensız profil güncelleme `401` |
 | `Endpoints/ProfileAndFollowEndpointsTests.cs` | Tokensız takip/takipten çıkma; görünen ad, bio, konum uzunlukları; web sitesi ve avatar için yalnızca `http/https` (`javascript:` ve `data:` adresleri reddedilir); birden fazla hatanın birlikte bildirilmesi |
+| `Endpoints/TweetFlowTests.cs` | Tweet atma (içerik kırpma, tam 280 emoji); id ile görüntüleme; genel/kişisel akışta ve profil sayacında görünme; kendi tweetini silme (soft delete), silinen tweetin akışlardan ve profil listesinden çıkması; başkasının tweetini silmeye çalışınca `403`; olmayan veya ikinci kez silinen tweet için `404` |
+| `Endpoints/EmojiLengthTests.cs` | Görünen ad, bio ve konumda emojilerin tek karakter sayılması: sınırdaki değerler kabul, bir fazlası `400` (kayıt ve profil güncelleme) |
 | `Endpoints/TweetEndpointsTests.cs` | Tokensız, sahte ve süresi dolmuş token; tweet içeriği 1-280 karakter (boşluk, `null`, 281 karakter, 281 emoji); geçersiz id biçimi |
 | `Endpoints/FeedEndpointsTests.cs` | Tokensız kişisel akış; genel ve kişisel akışta bozuk cursor |
 | `Endpoints/MessageEndpointsTests.cs` | Tokensız mesaj işlemleri; mesaj içeriği 1-1000 karakter; bozuk cursor |
@@ -49,8 +51,15 @@ Ayarlar `UseSetting` ile verilir; `Program.cs` `Jwt:Secret` değerini uygulama k
 | Konu | Neden |
 |------|-------|
 | Beğeni, yanıt ve takip sonrası bildirim oluşması | `NotificationWriter` bildirimi PostgreSQL'e özgü ham SQL ile (`public.notifications`, snake_case sütunlar) yazar. SQLite test veritabanında bu tablo adı bulunmadığından bu akışlar testte çalışmaz. Bildirim yazımı EF Core ile yapılırsa veya test veritabanı aynı adlandırmayı kullanırsa testleri eklenebilir. |
-| Tweet, takip ve mesajlaşmanın başarılı akışları | Yukarıdaki bildirim konusuna bağlıdır; bildirim üretmeyen kısımlar (tweet atma, görüntüleme, silme) sıradaki iştir. |
+| Takip ve mesajlaşmanın başarılı akışları | Takip etme ve mesaj okunduğunda bildirim/okundu işlemleri yukarıdaki konuya bağlıdır. |
 | Frontend | Frontend `main` dalına birleştirildikten sonra manuel test senaryoları ve servis testleri eklenecektir. |
+
+## Testlerin bulduğu hatalar
+
+| Hata | Nasıl bulundu | Düzeltme |
+|------|---------------|----------|
+| Silinen tweetler akışlarda listeleniyordu (`docs/backend.md`'ye aykırı). | `TweetFlowTests`: tweet atılıp silindikten sonra genel akış kontrol edildi. `ProjectTweets` içindeki `IgnoreQueryFilters()` tüm sorgunun soft delete filtresini kapatıyordu. | `2e611bd`: `TweetPaging.ReadAsync` içine `DeletedAt == null` eklendi. |
+| Profil alanlarında emojiler 2 karakter sayılıyordu. | Doğrulama kodu incelenirken fark edildi; tweet ve mesajda karakterler `EnumerateRunes()` ile sayılırken profilde `string.Length` kullanılıyordu. | `2e611bd`: `EnumerateRunes().Count()` kullanıldı; `EmojiLengthTests` ile doğrulandı. |
 
 ## Yapay zeka kullanımı
 
