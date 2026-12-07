@@ -1,0 +1,107 @@
+# 🔄 Mavi Twitter — Sürekli Entegrasyon (CI)
+# main'e push ve main'e açılan her pull request'te çalışır.
+# İki bağımsız iş paralel koşar: backend (build + test) ve frontend (build).
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch: # Actions sekmesinden elle çalıştırabilmek için
+
+# Aynı dala art arda push gelirse eski çalışmayı iptal et (dakika tasarrufu)
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  # ───────────────────────── 🟣 BACKEND ─────────────────────────
+  backend:
+    name: Backend (.NET 8) — build & test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    env:
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+      DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+
+    steps:
+      - name: 📥 Kodu çek
+        uses: actions/checkout@v4
+
+      - name: 🧰 .NET 8 SDK kur
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+          cache: true
+          cache-dependency-path: |
+            Backend/Backend.csproj
+            Backend.Tests/Backend.Tests.csproj
+
+      - name: 📦 Paketleri geri yükle
+        run: dotnet restore Backend.Tests/Backend.Tests.csproj
+
+      - name: 🏗️ Derle (Release)
+        run: dotnet build Backend.Tests/Backend.Tests.csproj --configuration Release --no-restore
+
+      # ubuntu-latest runner'ında Docker hazır gelir; bu sayede
+      # [DockerFact] ile işaretli PostgreSQL (Testcontainers) testleri de
+      # atlanmadan gerçekten çalışır. Supabase'e hiç bağlanılmaz.
+      - name: 🧪 Testleri çalıştır (SQLite + PostgreSQL/Testcontainers)
+        run: >
+          dotnet test Backend.Tests/Backend.Tests.csproj
+          --configuration Release
+          --no-build
+          --logger "trx;LogFileName=test-results.trx"
+          --logger "console;verbosity=normal"
+          --collect:"XPlat Code Coverage"
+          --results-directory ./TestResults
+
+      - name: 📊 Test sonuçlarını yükle
+        if: always() # testler patlasa bile raporu sakla
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-test-results
+          path: TestResults/
+          retention-days: 7
+
+  # ───────────────────────── 🟡 FRONTEND ─────────────────────────
+  frontend:
+    name: Frontend (Vite) — build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    defaults:
+      run:
+        working-directory: Frontend
+
+    steps:
+      - name: 📥 Kodu çek
+        uses: actions/checkout@v4
+
+      # Vite 8, Node 20.19+ / 22.12+ ister
+      - name: 🧰 Node.js 22 kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: Frontend/package-lock.json
+
+      - name: 📦 Bağımlılıkları kur (lockfile'a birebir)
+        run: npm ci
+
+      - name: 🏗️ Üretim derlemesi
+        run: npm run build
+
+      - name: 📤 dist/ çıktısını yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-dist
+          path: Frontend/dist/
+          retention-days: 7
