@@ -87,7 +87,7 @@ jobs:
 
       # Vite 8, Node 20.19+ / 22.12+ ister
       - name: 🧰 Node.js 22 kur
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
