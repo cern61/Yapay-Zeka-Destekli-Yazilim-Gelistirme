@@ -1,0 +1,1186 @@
+
+/* =================================
+   1. GENEL AYARLAR
+================================= */
+
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #e7e9ea;
+  background: #000000;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  --bg-color: #000000;
+  --card-color: #16181c;
+  --border-color: #2f3336;
+  --text-color: #e7e9ea;
+  --muted-color: #71767b;
+  --accent-color: #1d9bf0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--bg-color);
+  color: var(--text-color);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* =================================
+   2. ANA SAYFA YERLEŞİMİ
+================================= */
+
+.app-layout {
+  width: 100%;
+  max-width: 1240px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 0 20px;
+
+  display: grid;
+  grid-template-columns: 220px minmax(0, 600px) 300px;
+  gap: 24px;
+  align-items: start;
+}
+
+/* =================================
+   3. SOL MENÜ
+================================= */
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  min-height: 100vh;
+  padding: 20px 12px;
+  border-right: 1px solid var(--border-color);
+}
+
+.logo {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 24px;
+}
+
+.navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nav-item {
+  color: var(--text-color);
+  text-decoration: none;
+  font-size: 18px;
+  padding: 13px 14px;
+  border-radius: 28px;
+  transition: background 0.2s;
+}
+
+.nav-item:hover {
+  background: #181818;
+}
+
+.nav-item.active {
+  font-weight: bold;
+}
+
+.post-button {
+  width: 100%;
+  margin-top: 24px;
+  padding: 14px;
+  border: none;
+  border-radius: 28px;
+  background: var(--accent-color);
+  color: white;
+  font-weight: bold;
+}
+
+.post-button:hover,
+.share-button:hover {
+  background: #1684d4;
+}
+
+/* =================================
+   4. ORTA ALAN
+================================= */
+
+.feed {
+  min-width: 0;
+  min-height: 100vh;
+  border-left: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+}
+
+.feed-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding: 18px;
+  background: rgba(0, 0, 0, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.feed-header h1 {
+  font-size: 20px;
+}
+
+/* =================================
+   5. GÖNDERİ OLUŞTURMA
+================================= */
+
+.tweet-composer {
+  padding: 18px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.tweet-composer textarea {
+  width: 100%;
+  min-height: 90px;
+  resize: vertical;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-color);
+  font-size: 18px;
+}
+
+.tweet-composer textarea::placeholder {
+  color: var(--muted-color);
+}
+
+.composer-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.composer-actions button {
+  padding: 8px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  background: transparent;
+  color: var(--accent-color);
+}
+
+.composer-actions .share-button {
+  margin-left: auto;
+  border: none;
+  background: var(--accent-color);
+  color: white;
+  font-weight: bold;
+}
+
+/* =================================
+   6. TWEET KARTLARI
+================================= */
+
+.tweet-card {
+  padding: 18px;
+  border-bottom: 1px solid var(--border-color);
+  transition: background 0.2s;
+}
+
+.tweet-card:hover {
+  background: #080808;
+}
+
+.tweet-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #273340;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.tweet-user strong {
+  font-size: 15px;
+}
+
+.tweet-user span {
+  margin-left: 6px;
+  color: var(--muted-color);
+}
+
+.tweet-card > p {
+  margin: 14px 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.tweet-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.tweet-actions button {
+  border: none;
+  background: transparent;
+  color: var(--muted-color);
+  padding: 8px;
+}
+
+.tweet-actions button:hover {
+  color: var(--accent-color);
+}
+
+/* =================================
+   7. SAĞ PANEL
+================================= */
+
+.right-panel {
+  position: sticky;
+  top: 0;
+  padding: 20px 0;
+}
+
+.right-panel input {
+  width: 100%;
+  padding: 14px 18px;
+  border: 1px solid transparent;
+  border-radius: 24px;
+  outline: none;
+  background: var(--card-color);
+  color: white;
+}
+
+.right-panel input:focus {
+  border-color: var(--accent-color);
+}
+
+.trends,
+.suggestions {
+  margin-top: 20px;
+  padding: 18px;
+  border-radius: 16px;
+  background: var(--card-color);
+}
+
+.trends h2,
+.suggestions h2 {
+  margin-bottom: 18px;
+  font-size: 20px;
+}
+
+.trend-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.trend-item span {
+  color: var(--muted-color);
+  font-size: 13px;
+}
+
+.trend-item strong {
+  font-size: 15px;
+}
+
+/* =================================
+   8. RESPONSIVE TASARIM
+================================= */
+
+@media (max-width: 1100px) {
+  .app-layout {
+    grid-template-columns: 190px minmax(0, 600px);
+    justify-content: center;
+  }
+
+  .right-panel {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .app-layout {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    gap: 0;
+  }
+
+  .sidebar {
+    position: relative;
+    width: 100%;
+    min-height: auto;
+    padding: 10px;
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .logo {
+    width: 100%;
+    height: 36px;
+    margin-bottom: 8px;
+  }
+
+  .navigation {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 4px;
+  }
+
+  .nav-item {
+    white-space: nowrap;
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  .post-button {
+    margin-top: 10px;
+  }
+
+  .feed {
+    width: 100%;
+    min-height: auto;
+    border: none;
+  }
+
+  .tweet-composer,
+  .tweet-card {
+    padding: 14px;
+  }
+
+  .right-panel {
+    display: none;
+  }
+}
+
+
+/* =================================
+   AUTHENTICATION PAGES
+================================= */
+
+.auth-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  background: #000000;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 36px;
+  background: #16181c;
+  border: 1px solid #2f3336;
+  border-radius: 18px;
+}
+
+.auth-logo {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 24px;
+  font-size: 36px;
+  font-weight: bold;
+}
+
+.auth-card h1 {
+  margin-bottom: 10px;
+  text-align: center;
+  font-size: 27px;
+  color: #e7e9ea;
+}
+
+.auth-card > p {
+  margin-bottom: 28px;
+  text-align: center;
+  color: #71767b;
+  font-size: 14px;
+}
+
+#login-form,
+#register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 14px;
+  color: #e7e9ea;
+  font-weight: 600;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #2f3336;
+  border-radius: 9px;
+  outline: none;
+  background: #000000;
+  color: #e7e9ea;
+  font-size: 14px;
+}
+
+.form-group input:focus {
+  border-color: #1d9bf0;
+}
+
+.form-group input::placeholder {
+  color: #71767b;
+}
+
+.auth-submit {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 24px;
+  background: #1d9bf0;
+  color: white;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.auth-submit:hover {
+  background: #1684d4;
+}
+
+.auth-switch {
+  margin-top: 24px;
+  text-align: center;
+  color: #71767b;
+  font-size: 14px;
+}
+
+.auth-switch a {
+  color: #1d9bf0;
+  text-decoration: none;
+}
+
+.auth-switch a:hover {
+  text-decoration: underline;
+}
+
+/* MOBİL UYUMLULUK */
+
+@media (max-width: 480px) {
+  .auth-page {
+    padding: 16px;
+  }
+
+  .auth-card {
+    padding: 24px 20px;
+  }
+}
+
+
+/* PROFILE PAGE */
+
+.profile-page {
+  width: 100%;
+  min-height: 100vh;
+  color: #e7e9ea;
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 18px;
+  border-bottom: 1px solid #2f3336;
+}
+
+.profile-header h1 {
+  font-size: 20px;
+}
+
+.profile-back {
+  color: #e7e9ea;
+  text-decoration: none;
+  font-size: 25px;
+}
+
+.profile-cover {
+  height: 180px;
+  background: #273340;
+}
+
+.profile-details {
+  position: relative;
+  padding: 65px 20px 20px;
+  border-bottom: 1px solid #2f3336;
+}
+
+.profile-avatar {
+  position: absolute;
+  top: -55px;
+  left: 20px;
+  width: 110px;
+  height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 5px solid #000;
+  border-radius: 50%;
+  background: #273340;
+  font-size: 35px;
+  font-weight: bold;
+}
+
+.profile-details h2 {
+  font-size: 21px;
+}
+
+.profile-username {
+  margin-top: 5px;
+  color: #71767b;
+}
+
+.profile-bio {
+  margin-top: 15px;
+  line-height: 1.5;
+}
+
+.profile-stats {
+  display: flex;
+  gap: 24px;
+  margin-top: 18px;
+  color: #71767b;
+  font-size: 14px;
+}
+
+.profile-stats strong {
+  color: #e7e9ea;
+}
+
+.profile-tabs {
+  display: flex;
+  justify-content: center;
+  padding: 18px;
+  border-bottom: 1px solid #2f3336;
+}
+
+.profile-tabs span {
+  color: #1d9bf0;
+  font-weight: bold;
+}
+
+.tweet-counter {
+  margin-right: auto;
+  font-size: 13px;
+  color: var(--muted-color);
+}
+
+.share-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+/* TWEET INTERACTIONS */
+
+.tweet-actions button.is-liked {
+  color: #f91880;
+  font-weight: bold;
+}
+
+.tweet-actions button:hover {
+  color: var(--accent-color);
+}
+
+.reply-composer {
+  margin-top: 15px;
+  padding: 12px;
+  border-top: 1px solid var(--border-color);
+}
+
+.reply-composer[hidden] {
+  display: none;
+}
+
+.reply-composer textarea {
+  width: 100%;
+  min-height: 65px;
+  padding: 10px;
+  resize: vertical;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  outline: none;
+  background: #000;
+  color: var(--text-color);
+}
+
+.reply-composer textarea:focus {
+  border-color: var(--accent-color);
+}
+
+.reply-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.reply-counter {
+  font-size: 12px;
+  color: var(--muted-color);
+}
+
+.reply-controls button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 20px;
+  background: var(--accent-color);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.reply-controls button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.tweet-reply {
+  margin: 12px 0 0 55px;
+  padding: 10px;
+  border-left: 2px solid var(--accent-color);
+  color: var(--text-color);
+  overflow-wrap: anywhere;
+}
+
+
+/* ==============================
+   PROFILE EDIT FORM
+================================ */
+
+.profile-page [hidden] {
+    display: none !important;
+}
+
+.profile-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin: 12px 0 20px;
+}
+
+.profile-actions button,
+#save-profile-button,
+#cancel-profile-edit {
+    min-height: 40px;
+    padding: 9px 20px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+/* Profili düzenle */
+#edit-profile-button,
+#save-profile-button {
+    background: #1d9bf0;
+    color: #ffffff;
+    border: 1px solid #1d9bf0;
+}
+
+#edit-profile-button:hover,
+#save-profile-button:hover {
+    background: #1a8cd8;
+}
+
+/* Düzenleme formu */
+.profile-edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin: 20px 0;
+    padding: 22px;
+    background: #16181c;
+    border: 1px solid #2f3336;
+    border-radius: 16px;
+    box-sizing: border-box;
+}
+
+.profile-edit-form h2 {
+    margin: 0 0 5px;
+    font-size: 22px;
+    color: #e7e9ea;
+}
+
+/* Form alanları */
+.profile-edit-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.profile-edit-form label {
+    color: #e7e9ea;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.profile-edit-form input,
+.profile-edit-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    color: #e7e9ea;
+    background: #000000;
+    border: 1px solid #2f3336;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+}
+
+.profile-edit-form input {
+    min-height: 46px;
+}
+
+.profile-edit-form textarea {
+    min-height: 110px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.profile-edit-form input:focus,
+.profile-edit-form textarea:focus {
+    border-color: #1d9bf0;
+    box-shadow: 0 0 0 1px #1d9bf0;
+}
+
+.profile-edit-form input::placeholder {
+    color: #71767b;
+}
+
+/* Form butonları */
+.profile-edit-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 5px;
+}
+
+#cancel-profile-edit {
+    color: #e7e9ea;
+    background: transparent;
+    border: 1px solid #536471;
+}
+
+#cancel-profile-edit:hover {
+    background: #262a2e;
+}
+
+#save-profile-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* İşlem mesajı */
+#profile-edit-message {
+    margin: 0;
+    font-size: 14px;
+    color: #1d9bf0;
+}
+
+/* Profil fotoğrafı */
+.profile-avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* Mobil uyumluluk */
+@media (max-width: 600px) {
+    .profile-edit-form {
+        padding: 15px;
+    }
+
+    .profile-edit-actions {
+        flex-wrap: wrap;
+    }
+}
+
+
+/* PROFIL FOTOĞRAFI YÜKLEME */
+
+.profile-edit-form input[type="file"] {
+    width: 100%;
+    min-height: auto;
+    padding: 12px;
+    background: #000;
+    color: #e7e9ea;
+    border: 1px solid #2f3336;
+    border-radius: 10px;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+.profile-edit-form input[type="file"]::file-selector-button {
+    background: #1d9bf0;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 20px;
+    margin-right: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.profile-edit-form input[type="file"]::file-selector-button:hover {
+    background: #1a8cd8;
+}
+
+.profile-edit-form small {
+    color: #71767b;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+#upload-avatar-button {
+    width: fit-content;
+    padding: 10px 20px;
+    background: #1d9bf0;
+    color: #fff;
+    border: none;
+    border-radius: 22px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#upload-avatar-button:hover {
+    background: #1a8cd8;
+}
+
+#upload-avatar-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#avatar-upload-message {
+    color: #1d9bf0;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* PROFIL FOTOĞRAFI ÖNİZLEME */
+
+.profile-avatar {
+    overflow: hidden;
+}
+
+.profile-avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* Beğeni kalbi */
+.tweet-actions button[data-action="like"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.tweet-actions button[data-action="like"] .like-icon {
+    font-size: 30px;
+    line-height: 1;
+    color: #71767b;
+    transition: transform 0.2s, color 0.2s;
+}
+
+.tweet-actions button[data-action="like"].is-liked .like-icon {
+    color: #f91880;
+    transform: scale(1.15);
+}
+
+/* Takip Et / Takibi Bırak butonu */
+#follow-user-button {
+  padding: 9px 20px;
+  border: 1px solid #1d9bf0;
+  border-radius: 20px;
+  background-color: #1d9bf0;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+#follow-user-button:hover {
+  background-color: #1a8cd8;
+  border-color: #1a8cd8;
+}
+
+#follow-user-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+/* Takipçi ve takip edilen sayı butonları */
+.profile-stat-button {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #71767b;
+  font: inherit;
+  cursor: pointer;
+}
+
+.profile-stat-button strong {
+  color: #e7e9ea;
+  font-weight: 700;
+}
+
+.profile-stat-button:hover {
+  color: #1d9bf0;
+}
+
+.profile-stat-button:hover strong {
+  color: #1d9bf0;
+}
+/* Takipçi / takip edilen listesi */
+.profile-relations {
+  padding: 16px 20px;
+  border-top: 1px solid #2f3336;
+  border-bottom: 1px solid #2f3336;
+}
+
+.profile-relations h3 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  color: #e7e9ea;
+}
+
+.profile-relation-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.profile-relation-list li {
+  border-bottom: 1px solid #2f3336;
+}
+
+.profile-relation-list li:last-child {
+  border-bottom: none;
+}
+
+.profile-relation-list a {
+  display: block;
+  padding: 12px 8px;
+  color: #e7e9ea;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+.profile-relation-list a:hover {
+  background: #16181c;
+  color: #1d9bf0;
+}
+
+.profile-relations p {
+  color: #71767b;
+}
+/* Daha Fazla Gönderi Yükle */
+.load-more-button {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  margin: 0;
+  border: none;
+  border-top: 1px solid #2f3336;
+  background: #000;
+  color: #1d9bf0;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.load-more-button:hover {
+  background: #16181c;
+}
+
+.load-more-button:disabled {
+  color: #71767b;
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.load-more-button[hidden] {
+  display: none;
+}
+
+/* Önerilen Kullanıcılar */
+.suggestions {
+  background: #16181c;
+  border-radius: 18px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.suggestions h2 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 18px;
+  color: #e7e9ea;
+}
+
+/* Kullanıcı kartı */
+.suggested-user {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid #2f3336;
+}
+
+.suggested-user:last-child {
+  border-bottom: none;
+}
+
+/* Profil bağlantısı */
+.suggested-user-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+  text-decoration: none;
+  color: #e7e9ea;
+  border-radius: 8px;
+  padding: 4px;
+  transition: background 0.2s;
+}
+
+.suggested-user-link:hover {
+  background: #22252a;
+}
+
+/* Avatar */
+.suggested-user-avatar {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 50%;
+  background: #273340;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+  overflow: hidden;
+}
+
+.suggested-user-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Kullanıcı bilgileri */
+.suggested-user-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 4px;
+}
+
+.suggested-user-info strong {
+  color: #e7e9ea;
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.suggested-user-info span {
+  color: #71767b;
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Takip Et butonu */
+.suggested-follow-button {
+  flex-shrink: 0;
+  background: #1d9bf0;
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.suggested-follow-button:hover {
+  background: #1a8cd8;
+}
+
+.suggested-follow-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
