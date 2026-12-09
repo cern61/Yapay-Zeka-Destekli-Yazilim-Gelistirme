@@ -32,7 +32,7 @@ kişiselleştirilmiş bir zaman tünelinde içerik görebildiği bir Twitter klo
 | Veritabanı | Supabase PostgreSQL |
 | ORM / PostgreSQL sürücüsü | EF Core / Npgsql |
 | Kimlik doğrulama | JWT |
-| Test | xUnit, ASP.NET Core WebApplicationFactory, SQLite (bellek içi test veritabanı) |
+| Test | xUnit, ASP.NET Core WebApplicationFactory, SQLite (bellek içi), Testcontainers (PostgreSQL), Vitest (frontend) |
 | Kod kalitesi | SonarQube |
 | Versiyon kontrol | Git & GitHub |
 | Mimari| Asp.Net |
@@ -193,12 +193,13 @@ Bağlantı değerlerini Supabase **Session pooler** ayarlarından alın; `<...>`
 
 ## 🧪 Test
 
-Backend testleri `Backend.Tests` projesindedir (xUnit). Testler uygulamayı bellekte ayağa kaldırır ve API'ye gerçek HTTP istekleri gönderir. **Ortak Supabase veritabanına hiç bağlanmaz:** veritabanı gerektiren testler her çalıştırmada bellekte boş bir SQLite veritabanı açar ve test bitince siler. Bu yüzden testler için bağlantı dizesi, JWT sırrı veya internet bağlantısı gerekmez.
+Backend testleri `Backend.Tests` projesindedir (xUnit). Testler uygulamayı bellekte ayağa kaldırır ve API'ye gerçek HTTP istekleri gönderir. **Ortak Supabase veritabanına hiç bağlanmaz:** veritabanı gerektiren testler bellekte geçici bir SQLite veritabanı, bildirim ve mesaj akışları ise Docker'da `database/schema.sql` ile kurulan geçici bir PostgreSQL kullanır; test bitince ikisi de silinir. Frontend servisleri Vitest ile test edilir. Tüm testler GitHub Actions CI hattında her pull request'te otomatik çalışır.
 
 Depo kök klasöründen:
 
 ```bash
-dotnet test Backend.Tests
+dotnet test Backend.Tests          # backend (PostgreSQL testleri için Docker gerekir)
+cd Frontend && npm ci && npm test  # frontend
 ```
 
 | Test grubu | Ne doğrulanır |
@@ -207,6 +208,8 @@ dotnet test Backend.Tests
 | Yetki kontrolü | Giriş gerektiren tüm uçlar token olmadan, sahte veya süresi dolmuş token ile `401` döner |
 | Girdi doğrulama | Tweet (1-280), mesaj (1-1000), profil alanları ve URL'ler; emojiler tek karakter sayılır |
 | Kayıt ve giriş akışı | Başarılı kayıt/giriş, tekrarlanan kullanıcı adı/e-posta, BCrypt ile saklanan şifre |
+| Sosyal akışlar (PostgreSQL) | Takip, beğeni, yanıt, bildirimler ve mesajlaşma; bildirimlerin oluşması ve okundu işaretlenmesi |
+| Frontend servisleri (Vitest) | API isteklerinin adresi, gövdesi ve token'ı; hata mesajları; avatar dosya türü/boyut kontrolleri |
 | Hatalı istekler | Bozuk cursor `400`, geçersiz id biçimi `404` döner; sunucu çökmez |
 
 Test dosyaları, kapsanan senaryolar ve bilinen eksikler için [`docs/test.md`](docs/test.md) dosyasına bakın.
