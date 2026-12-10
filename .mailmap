@@ -1,0 +1,8 @@
+# Aynı kişinin farklı bilgisayarlarda farklı yazılmış commit isimlerini tek isimde birleştirir.
+# git shortlog / git log gibi araçlar ve commit istatistikleri bu eşleştirmeyi kullanır.
+# Biçim: Görünecek Ad <e-posta>
+Ceren Naz Dervişoğlu <cerennazdrvsgl@gmail.com>
+İpek Hellaçoğlu <ipekhellacoglu03@gmail.com>
+Ahmet Yasin Geldi <geldi.ahmetyasin@gmail.com>
+Yusuf Ali Başer <baseryusufali@gmail.com>
+Yunus Emre Bulut <bulutyunus265@gmail.com>
