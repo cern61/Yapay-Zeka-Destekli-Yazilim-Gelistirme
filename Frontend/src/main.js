@@ -1201,7 +1201,7 @@ function renderApp() {
       break;
 
 
-    case '#home':
+    case '#home': {
       if (!sessionStorage.getItem('authToken')) {
         window.location.hash = '#login';
         return;
@@ -1219,6 +1219,7 @@ function renderApp() {
 
       loadPublicFeed();
       break;
+    }
 
 
     default:
