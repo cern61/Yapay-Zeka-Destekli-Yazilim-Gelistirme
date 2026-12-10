@@ -65,7 +65,7 @@ jobs:
 
       - name: 📊 Test sonuçlarını yükle
         if: always() # testler patlasa bile raporu sakla
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: backend-test-results
           path: TestResults/
@@ -108,7 +108,7 @@ jobs:
         run: npm run build
 
       - name: 📤 dist/ çıktısını yükle
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: frontend-dist
           path: Frontend/dist/
