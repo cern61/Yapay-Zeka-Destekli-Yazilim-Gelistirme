@@ -1,6 +1,6 @@
 # 🔄 Mavi Twitter — Sürekli Entegrasyon (CI)
 # main'e push ve main'e açılan her pull request'te çalışır.
-# İki bağımsız iş paralel koşar: backend (build + test) ve frontend (build).
+# İki bağımsız iş paralel koşar: backend (build + test) ve frontend (test + build).
 
 name: CI
 
@@ -95,6 +95,10 @@ jobs:
 
       - name: 📦 Bağımlılıkları kur (lockfile'a birebir)
         run: npm ci
+
+      # Servis birim testleri (Vitest); backend'e gitmez, fetch taklit edilir
+      - name: 🧪 Birim testleri (Vitest)
+        run: npm test
 
       - name: 🏗️ Üretim derlemesi
         run: npm run build
